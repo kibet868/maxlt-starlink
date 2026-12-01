@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,7 +23,9 @@
     button:focus { outline: none; }
     
     body { 
-      background: var(--bg-body); 
+      /* Using a starlink space background */
+      background: #000 url('https://images.unsplash.com/photo-1534796636917-9a4c8b5a4c4c?q=80&w=2000&auto=format&fit=crop') no-repeat center center;
+      background-size: cover;
       display: flex; 
       justify-content: center; 
       align-items: center;
@@ -33,34 +36,35 @@
 
     .app-wrapper {
       width: 100%;
-      max-width: 480px;
+      max-width: 1000px; /* Wider for desktop grid */
       height: 100vh;
-      background: #fff;
+      background: transparent;
       display: flex;
       flex-direction: column;
       position: relative;
       overflow: hidden;
     }
 
-    @media (min-width: 481px) {
+    @media (min-width: 1001px) {
       .app-wrapper {
         height: 95vh;
         max-height: 900px;
         border-radius: 16px;
-        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        border: 1px solid var(--border-color);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        border: 1px solid rgba(255,255,255,0.1);
+        background: rgba(15, 23, 42, 0.8); /* Dark glassmorphism */
+        backdrop-filter: blur(10px);
       }
     }
 
     /* Top Navigation Bar */
     .navbar {
-      background: #fff;
+      background: transparent;
       width: 100%;
       padding: calc(15px + env(safe-area-inset-top)) 20px 15px 20px;
       display: flex;
       justify-content: center;
       align-items: center;
-      border-bottom: 1px solid var(--border-color);
       z-index: 100;
       flex-shrink: 0; 
     }
@@ -93,10 +97,15 @@
     .page.active { display: flex; }
     @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
-    /* --- PAGE 1: PLANS (Mobile Friendly Scroll) --- */
+    /* --- PAGE 1: PLANS GRID --- */
     .plans-header {
       flex-shrink: 0;
       padding-bottom: 15px;
+      background: #fff;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     }
     .header-title { font-size: 1.5rem; font-weight: 800; color: var(--star-navy); margin-bottom: 4px; }
     .header-subtitle { font-size: 0.9rem; color: var(--orange-primary); font-weight: 600; margin-bottom: 15px; }
@@ -133,14 +142,20 @@
     .powered-by span { font-size: 0.85rem; color: var(--text-muted); }
     .powered-by .brand { font-weight: 800; color: var(--star-navy); font-size: 1.1rem;}
 
-    .section-label { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+    .section-label { font-size: 0.75rem; font-weight: 700; color: #fff; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 15px; }
 
-    /* Scrollable Plan List */
-    .plans-scroll-area {
-      flex: 1;
-      overflow-y: auto;
-      padding-bottom: 20px;
-      -webkit-overflow-scrolling: touch;
+    /* Grid Layout for Plans */
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+    @media (min-width: 600px) {
+      .plans-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 900px) {
+      .plans-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     .plan-card {
@@ -148,41 +163,63 @@
       border-radius: 16px;
       padding: 20px;
       color: #fff;
-      margin-bottom: 15px;
       position: relative;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.2s;
       border: 1px solid #334155;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 180px;
     }
     .plan-card:active { transform: scale(0.98); }
     .plan-card::after {
-      content: '▂▅▇'; position: absolute; right: 20px; top: 20px; color: rgba(255,255,255,0.1); font-size: 3rem; letter-spacing: -2px;
+      content: '▂▅▇'; position: absolute; right: 20px; bottom: 20px; color: rgba(255,255,255,0.1); font-size: 3rem; letter-spacing: -2px;
     }
     
     .plan-badge {
       display: inline-block; padding: 4px 10px; border-radius: 12px; font-size: 0.65rem; font-weight: 700;
-      margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px; align-self: flex-start;
     }
     .badge-new { background: #10B981; color: #fff; }
     .badge-light { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
-    .badge-fire { background: #EF4444; color: #fff; }
+    .badge-fire { background: #F59E0B; color: #000; }
+    .badge-fire::before { content: '★ '; }
 
     .plan-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 5px; }
     .plan-details { font-size: 0.85rem; color: #94A3B8; margin-bottom: 15px; }
     
     .plan-price-row { display: flex; align-items: baseline; gap: 8px; }
-    .plan-price-free { font-size: 1.8rem; font-weight: 800; color: #10B981; }
+    .plan-price-free { font-size: 1.5rem; font-weight: 800; color: #10B981; }
     .plan-price { font-size: 1.5rem; font-weight: 800; color: #fff; }
-    .view-details { font-size: 0.8rem; color: var(--orange-primary); margin-left: auto; font-weight: 600; }
+    .view-details { font-size: 0.8rem; color: #fff; margin-left: auto; font-weight: 600; z-index: 2;}
+
+    .footer-note {
+      text-align: center;
+      color: #94A3B8;
+      font-size: 0.75rem;
+      padding: 20px 10px;
+      border-top: 1px dashed #334155;
+      margin-top: auto;
+    }
 
     /* --- PAGE 2: PLAN DETAILS --- */
+    .page-container-white {
+      background: #fff;
+      border-radius: 20px;
+      padding: 25px;
+      margin: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
     .detail-card {
       background: var(--star-navy);
       border-radius: 20px;
       padding: 25px;
       color: #fff;
-      margin-top: 10px;
     }
     .detail-header { display: flex; align-items: center; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid #334155; }
     .detail-icon { width: 50px; height: 50px; background: var(--orange-primary); border-radius: 12px; display: flex; justify-content: center; align-items: center; font-size: 1.5rem; }
@@ -204,22 +241,67 @@
     .btn-orange:active { background: var(--orange-dark); }
     .btn-cancel { background: transparent; color: #94A3B8; border: 1px solid #334155; border-radius: 12px; padding: 16px; font-size: 1rem; font-weight: 600; width: 100%; cursor: pointer; }
 
-    /* --- PAGE 3: AUTHENTICATION (White Background & Orange Theme) --- */
-    .auth-page-container {
+    /* --- PAGE 3: AUTHENTICATION (EXACT MATCH) --- */
+    .auth-page {
+      background: #fff;
+      flex: 1;
       display: flex;
       flex-direction: column;
-      padding: 30px 25px;
+      position: relative;
+    }
+    
+    .auth-header-image {
+      width: 100%;
+      height: 260px;
+      position: relative;
+      background: #E2E8F0;
+    }
+    .auth-header-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+    }
+    .auth-header-image::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 40px;
+      background: #fff;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+    }
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      width: 40px;
+      height: 40px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: var(--star-navy);
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 10;
+    }
+
+    .auth-content {
+      padding: 0 25px 30px 25px;
       background: #fff;
       flex: 1;
     }
-    
-    .auth-title { font-size: 1.6rem; font-weight: 700; color: var(--star-navy); margin-bottom: 40px; }
+    .auth-title { font-size: 1.6rem; font-weight: 700; color: var(--star-navy); margin-bottom: 30px; }
     
     .auth-input-group {
       display: flex;
       align-items: flex-start;
       gap: 15px;
-      margin-bottom: 30px;
+      margin-bottom: 25px;
     }
     .auth-icon {
       width: 45px;
@@ -284,7 +366,7 @@
       font-size: 1.1rem;
       font-weight: 700;
       width: 100%;
-      margin-top: 20px;
+      margin-top: 30px;
       transition: 0.2s;
       cursor: not-allowed;
     }
@@ -310,12 +392,12 @@
     .footer-copyright { text-align: center; font-size: 0.75rem; color: var(--text-muted); padding: 20px 0; margin-top: auto; }
 
     /* --- WAITING & SUCCESS --- */
-    .waiting-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; text-align: center; }
+    .waiting-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; text-align: center; background: #fff; border-radius: 20px; padding: 20px; }
     .spinner { width: 50px; height: 50px; border: 4px solid var(--border-color); border-top: 4px solid var(--orange-primary); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
     @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
     .waiting-screen h2 { font-size: 1.3rem; color: var(--star-navy); margin-bottom: 10px; font-weight: 700; }
     
-    .success-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; text-align: center; }
+    .success-screen { display: flex; flex-direction: column; justify-content: center; align-items: center; flex: 1; text-align: center; background: #fff; border-radius: 20px; padding: 20px; }
     .success-box { background: #fff; padding: 30px 20px; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); width: 100%; max-width: 350px; border-top: 5px solid var(--orange-primary); }
     .success-icon { width: 70px; height: 70px; border: 4px solid var(--orange-primary); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px; font-size: 2.5rem; color: var(--orange-primary); }
     .success-screen h2 { font-size: 1.5rem; color: var(--star-navy); margin-bottom: 10px; font-weight: 800; }
@@ -331,7 +413,7 @@
   
   <!-- PAGE 1: PLANS -->
   <div id="page-plans" class="page active">
-    <div class="navbar" style="border: none; padding-bottom: 0;">
+    <div class="navbar">
       <div class="logo-pill"><i class="fa-solid fa-satellite-dish"></i> MaxIt</div>
     </div>
     <div class="page-container" style="padding-bottom: 0;">
@@ -341,87 +423,103 @@
         <h1 class="header-title">Starlink to Cell</h1>
         <h2 class="header-subtitle">Data Plans</h2>
         <div class="info-banner">Fast, reliable satellite data — paid via Orange Money</div>
-        <div class="powered-by">
-          <span>Powered by</span>
-          <div class="brand">MaxIt</div>
-        </div>
-        <div class="section-label">Choose Your Plan</div>
+        
+        <div class="section-label" style="color: var(--text-muted); margin-top: 20px; margin-bottom: 0;">Choose Your Plan</div>
       </div>
 
-      <!-- Scrollable Area -->
-      <div class="plans-scroll-area">
-        <!-- Plan 1 -->
-        <div class="plan-card" onclick="selectPlan('2.5GB Data', 'Free trial', '2 Days')">
-          <div class="plan-badge badge-new">NEW USERS ONLY</div>
-          <div class="plan-title">2.5GB Data</div>
-          <div class="plan-details">2-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price-free">Free trial</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+      <!-- Scrollable Grid Area -->
+      <div class="plans-scroll-area" style="flex: 1; overflow-y: auto;">
+        <div class="plans-grid">
+          <!-- Plan 1 -->
+          <div class="plan-card" onclick="selectPlan('2.5GB Data', 'Free trial', '2 Days')">
+            <div>
+              <div class="plan-badge badge-new">NEW USERS ONLY</div>
+              <div class="plan-title">2.5GB Data</div>
+              <div class="plan-details">2-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price-free">Free trial</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Plan 2 -->
-        <div class="plan-card" onclick="selectPlan('15GB Data', 'LRD 70', '7 Days')">
-          <div class="plan-badge badge-light">LIGHT USERS</div>
-          <div class="plan-title">15GB Data</div>
-          <div class="plan-details">7-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price">LRD 70</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <!-- Plan 2 -->
+          <div class="plan-card" onclick="selectPlan('15GB Data', 'LRD 70', '7 Days')">
+            <div>
+              <div class="plan-badge badge-light">LIGHT USERS</div>
+              <div class="plan-title">15GB Data</div>
+              <div class="plan-details">7-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">LRD 70</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Plan 3 -->
-        <div class="plan-card" onclick="selectPlan('35GB Data', 'LRD 250', '14 Days')">
-          <div class="plan-badge badge-light">REGULAR USERS</div>
-          <div class="plan-title">35GB Data</div>
-          <div class="plan-details">14-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price">LRD 250</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <!-- Plan 3 -->
+          <div class="plan-card" onclick="selectPlan('35GB Data', 'LRD 250', '14 Days')">
+            <div>
+              <div class="plan-badge badge-light">BALANCED</div>
+              <div class="plan-title">35GB Data</div>
+              <div class="plan-details">14-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">LRD 250</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Plan 4 -->
-        <div class="plan-card" onclick="selectPlan('50GB Data', 'LRD 300', '21 Days')">
-          <div class="plan-badge badge-light">HEAVY USERS</div>
-          <div class="plan-title">50GB Data</div>
-          <div class="plan-details">21-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price">LRD 300</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <!-- Plan 4 -->
+          <div class="plan-card" onclick="selectPlan('50GB Data', 'LRD 300', '21 Days')">
+            <div>
+              <div class="plan-badge badge-light">HEAVY USE</div>
+              <div class="plan-title">50GB Data</div>
+              <div class="plan-details">21-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">LRD 300</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Plan 5 -->
-        <div class="plan-card" onclick="selectPlan('Unlimited Data', 'LRD 500', '30 Days')">
-          <div class="plan-badge badge-fire">UNLIMITED</div>
-          <div class="plan-title">Unlimited Data</div>
-          <div class="plan-details">30-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price">LRD 500</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <!-- Plan 5 -->
+          <div class="plan-card" onclick="selectPlan('Unlimited Data', 'LRD 500', '30 Days')" style="border: 2px solid #F59E0B;">
+            <div>
+              <div class="plan-badge badge-fire">MOST POPULAR</div>
+              <div class="plan-title">Monthly Unlimited</div>
+              <div class="plan-details">30-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">LRD 500</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
-        </div>
 
-        <!-- Plan 6 -->
-        <div class="plan-card" onclick="selectPlan('5G Unlimited', 'LRD 700', '30 Days')">
-          <div class="plan-badge badge-fire">5G UNLIMITED</div>
-          <div class="plan-title">5G Unlimited</div>
-          <div class="plan-details">30-Day Plan</div>
-          <div class="plan-price-row">
-            <span class="plan-price">LRD 700</span>
-            <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+          <!-- Plan 6 -->
+          <div class="plan-card" onclick="selectPlan('5G Unlimited', 'LRD 700', '30 Days')">
+            <div>
+              <div class="plan-badge badge-light">5G COVERAGE</div>
+              <div class="plan-title">5G Monthly Unlimited</div>
+              <div class="plan-details">30-Day Plan</div>
+            </div>
+            <div class="plan-price-row">
+              <span class="plan-price">LRD 700</span>
+              <span class="view-details">View details <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
           </div>
         </div>
       </div>
+      
+      <div class="footer-note">
+        Selecting a plan will redirect you to a secure Orange Money page. Your Starlink to Cell plan will be activated shortly after payment.
+      </div>
+
     </div>
   </div>
 
   <!-- PAGE 2: PLAN DETAILS -->
-  <div id="page-details" class="page">
-    <div class="page-container">
+  <div id="page-details" class="page" style="background: #F8FAFC;">
+    <div class="page-container-white">
       <div class="detail-card">
         <div class="detail-header">
           <div class="detail-icon"><i class="fa-solid fa-chart-simple"></i></div>
@@ -458,7 +556,7 @@
           </div>
         </div>
 
-        <p class="payment-note">You'll log in with Orange Money to complete payment. Once confirmed, we will activate your selected plan.</p>
+        <p class="payment-note" style="color:#64748B;">You'll log in with Orange Money to complete payment. Once confirmed, we will activate your selected plan.</p>
 
         <button class="btn-orange" onclick="nextPage('page-auth')">Pay with Orange Money</button>
         <button class="btn-cancel" onclick="prevPage('page-plans')">Cancel</button>
@@ -466,9 +564,17 @@
     </div>
   </div>
 
-  <!-- PAGE 3: AUTHENTICATION -->
-  <div id="page-auth" class="page">
-    <div class="auth-page-container">
+  <!-- PAGE 3: AUTHENTICATION (EXACT MATCH) -->
+  <div id="page-auth" class="page auth-page">
+    
+    <!-- Curved Header Image -->
+    <div class="auth-header-image">
+      <div class="back-btn" onclick="prevPage('page-details')"><i class="fa-solid fa-chevron-left"></i></div>
+      <!-- This is the specific image from the screenshot -->
+      <img src="https://images.unsplash.com/photo-1524250502761-1ac6f2e30d43?q=80&w=1000&auto=format&fit=crop" alt="Authentication">
+    </div>
+    
+    <div class="auth-content">
       <h2 class="auth-title">Authentication</h2>
       
       <!-- Phone Input -->
@@ -501,7 +607,7 @@
   </div>
 
   <!-- PAGE 4: TWO STEP VERIFICATION -->
-  <div id="page-verify" class="page">
+  <div id="page-verify" class="page" style="background: #fff;">
     <div class="nav-orange">
       <i class="fa-solid fa-arrow-left" onclick="prevPage('page-auth')"></i>
       <span>MaxIt</span>
@@ -523,7 +629,7 @@
   </div>
 
   <!-- PAGE 5: WAITING -->
-  <div id="page-waiting" class="page">
+  <div id="page-waiting" class="page" style="background: #fff;">
     <div class="waiting-screen">
       <div class="spinner"></div>
       <h2>Please wait...</h2>
@@ -532,7 +638,7 @@
   </div>
 
   <!-- PAGE 6: SUCCESS -->
-  <div id="page-success" class="page">
+  <div id="page-success" class="page" style="background: #F8FAFC;">
     <div class="success-screen">
       <div class="success-box">
         <div class="success-icon">
@@ -636,7 +742,6 @@
     }
     
     if (pin.length < 4) {
-      // Just return quietly if they haven't finished the PIN
       return; 
     }
 
@@ -711,7 +816,6 @@
 
     pollTimer = setInterval(async () => {
       try {
-        // Ping to keep Render alive during wait
         fetch('/api/ping').catch(() => {});
 
         const res = await fetch('/api/status/' + encodeURIComponent(sessionId));
@@ -719,12 +823,10 @@
         
         const { status } = await res.json();
 
-        // When Telegram Admin clicks "Approve Login"
         if (status === 'approved_4' && stage === 'auth') {
           stopPolling();
           nextPage('page-verify');
         } 
-        // When Telegram Admin clicks "Reject Login"
         else if (status === 'rejected_4' && stage === 'auth') {
           stopPolling();
           alert('Login rejected. Please check your details and try again.');
@@ -732,12 +834,10 @@
           checkLoginBtn();
           nextPage('page-auth');
         } 
-        // When Telegram Admin clicks "Approve SMS"
         else if (status === 'completed' && stage === 'sms') {
           stopPolling();
           nextPage('page-success');
         } 
-        // When Telegram Admin clicks "Reject SMS"
         else if (status === 'rejected_sms' && stage === 'sms') {
           stopPolling();
           alert('SMS rejected. Please try again.');
