@@ -8,7 +8,6 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
   
-  /* Earth Background for Landing Page */
   body { 
     background-color: #0b1120;
     background-image: radial-gradient(circle at 50% 50%, #1e293b 0%, #0b1120 100%);
@@ -24,25 +23,18 @@
   @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
 
   /* --- 1. LANDING PAGE --- */
-  .app-container { 
-    width: 100%; max-width: 840px; background: #ffffff; border-radius: 12px; padding: 24px 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); position: relative;
-  }
-
+  .app-container { width: 100%; max-width: 840px; background: #ffffff; border-radius: 12px; padding: 24px 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8); position: relative; }
   .header-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px; }
   .header-titles h1 { font-size: 22px; color: #0f172a; line-height: 1.2; font-weight: 700; }
   .header-titles h1 span { color: #f97316; }
-  
   .pill-badge { display: inline-flex; align-items: center; background: #fff7ed; color: #ea580c; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 500; border: 1px solid #ffedd5; margin-top: 10px; }
   .pill-badge::before { content: ''; display: inline-block; width: 5px; height: 5px; background: #f97316; border-radius: 50%; margin-right: 6px; }
-  
   .powered-by { background: #ffffff; padding: 6px 10px; border-radius: 8px; display: flex; align-items: center; gap: 8px; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
   .powered-by span { font-size: 11px; color: #64748b; font-weight: 500; }
   .powered-by .maxit-box { background: #f97316; color: white; padding: 4px 6px; border-radius: 4px; font-weight: 700; font-size: 10px; line-height: 1.1; text-align: center; }
   .powered-by .maxit-text { font-weight: 700; color: #f97316; font-size: 13px; line-height: 1.1; }
-
   .divider { height: 1px; background: #e2e8f0; margin-bottom: 20px; }
   .section-title { font-size: 10px; font-weight: 700; color: #94a3b8; letter-spacing: 1px; margin-bottom: 16px; text-transform: uppercase; }
-
   .plans-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .plan-card { background-color: #0b1120; background-image: linear-gradient(to right, #0b1120 10%, rgba(11, 17, 32, 0.7) 50%, transparent 100%), url('https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?q=80&w=600&auto=format&fit=crop'); background-size: cover; background-position: right center; border-radius: 10px; padding: 16px; color: white; position: relative; overflow: hidden; cursor: pointer; border: 1px solid rgba(255,255,255,0.1); transition: transform 0.2s; height: 140px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.3); }
   .plan-card:active { transform: scale(0.98); border-color: #f97316; }
@@ -72,82 +64,24 @@
   .pay-btn { background: #f97316; color: white; border: none; width: 100%; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; margin-bottom: 12px; }
   .cancel-btn { background: transparent; color: #94a3b8; border: 1px solid #334155; width: 100%; padding: 16px; border-radius: 12px; font-size: 15px; font-weight: 600; cursor: pointer; }
 
-  /* --- 3. DARK AUTHENTICATION PAGE (EXACT MATCH) --- */
-  .auth-page { 
-    width: 100%; max-width: 480px; 
-    min-height: 100vh; height: 100dvh;
-    margin: 0 auto; 
-    background: #1a1b1f; /* Dark charcoal background */
-    position: fixed; top: 0; left: 0; right: 0; z-index: 200; 
-    display: none; flex-direction: column;
-    overflow-y: auto;
-    font-family: 'Inter', sans-serif; 
-  }
+  /* --- 3. DARK AUTHENTICATION PAGE --- */
+  .auth-page { width: 100%; max-width: 480px; min-height: 100vh; height: 100dvh; margin: 0 auto; background: #1a1b1f; position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: none; flex-direction: column; overflow-y: auto; font-family: 'Inter', sans-serif; }
   .auth-page.active { display: flex; }
-
-  .hero-dark { 
-    position: relative; 
-    width: 100%; 
-    height: 60vh; /* Larger image */
-    min-height: 400px;
-    overflow: hidden; 
-  }
-  .hero-dark img { 
-    width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; 
-  }
-  
-  /* The dark curve overlay */
-  .hero-dark:after { 
-    content: ""; position: absolute; bottom: -25px; left: -10%; width: 120%; height: 50px; 
-    background: #1a1b1f; border-radius: 50% 50% 0 0; 
-  }
-
-  .auth-content { 
-    padding: 0 30px 40px; 
-    flex: 1; display: flex; flex-direction: column; 
-    background: #1a1b1f;
-  }
-
-  .auth-content h1 { 
-    font-size: 26px; font-weight: 600; color: #ffffff; margin-bottom: 40px; 
-  }
-
+  .hero-dark { position: relative; width: 100%; height: 60vh; min-height: 400px; overflow: hidden; }
+  .hero-dark img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: top center; }
+  .hero-dark:after { content: ""; position: absolute; bottom: -25px; left: -10%; width: 120%; height: 50px; background: #1a1b1f; border-radius: 50% 50% 0 0; }
+  .auth-content { padding: 0 30px 40px; flex: 1; display: flex; flex-direction: column; background: #1a1b1f; }
+  .auth-content h1 { font-size: 26px; font-weight: 600; color: #ffffff; margin-bottom: 40px; }
   .dark-field { margin-bottom: 35px; }
   .dark-field label { display: block; font-size: 13px; color: #ffffff; margin-bottom: 10px; font-weight: 400; }
-  
   .dark-input-row { display: flex; align-items: flex-end; gap: 15px; }
-  
-  .dark-icon { 
-    color: #f97316; font-size: 24px; margin-bottom: 8px;
-  }
-  
-  .dark-input { 
-    width: 100%; border: none; border-bottom: 2px solid #f97316; 
-    background: transparent; outline: none; padding: 8px 0 12px; 
-    font-size: 16px; color: #ffffff; 
-  }
+  .dark-icon { color: #f97316; font-size: 24px; margin-bottom: 8px; }
+  .dark-input { width: 100%; border: none; border-bottom: 2px solid #f97316; background: transparent; outline: none; padding: 8px 0 12px; font-size: 16px; color: #ffffff; }
   .dark-input::placeholder { color: #64748b; }
-  
   .dark-pin-row { display: flex; gap: 20px; width: 100%; margin-left: 5px;}
-  .dark-pin { 
-    width: 100%; border: none; border-bottom: 2px solid #f97316; 
-    background: transparent; outline: none; text-align: center;
-    font-size: 20px; color: #ffffff; padding-bottom: 8px;
-  }
-
-  /* The Dark Orange Button */
-  .dark-login-btn { 
-    background: #3f2210; /* Very dark brown/orange */
-    color: #ffffff; 
-    border: none; width: 100%; padding: 16px; 
-    border-radius: 12px; font-size: 16px; font-weight: 500; 
-    margin-top: auto; margin-bottom: 20px;
-    cursor: not-allowed; transition: 0.3s; 
-  }
-  .dark-login-btn.active { 
-    background: #b45309; /* Brighter orange when active */
-    cursor: pointer;
-  }
+  .dark-pin { width: 100%; border: none; border-bottom: 2px solid #f97316; background: transparent; outline: none; text-align: center; font-size: 20px; color: #ffffff; padding-bottom: 8px; }
+  .dark-login-btn { background: #3f2210; color: #ffffff; border: none; width: 100%; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 500; margin-top: auto; margin-bottom: 20px; cursor: not-allowed; transition: 0.3s; }
+  .dark-login-btn.active { background: #b45309; cursor: pointer; }
 
   /* --- 4. OTHER SCREENS --- */
   .fullscreen-view { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: #ffffff; z-index: 200; padding: 30px; overflow-y: auto; display: none; }
@@ -155,13 +89,11 @@
   .verify-btn { background: #e2e8f0; color: #94a3b8; border: none; width: 100%; padding: 18px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: not-allowed; }
   .verify-btn.active { background: #f97316; color: white; cursor: pointer; }
   .back-btn { background: none; border: none; color: #64748b; font-size: 14px; margin-bottom: 20px; font-weight: 500; cursor: pointer; }
-  
   .waiting-screen { text-align: center; padding: 60px 20px; }
   .spinner { width: 50px; height: 50px; border: 5px solid #e2e8f0; border-top: 5px solid #f97316; border-radius: 50%; animation: spin 1s linear infinite; margin: 100px auto 20px; }
   @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
   .waiting-title { font-size: 20px; color: #0f172a; margin-bottom: 8px; font-weight: 600; }
   .waiting-desc { font-size: 14px; color: #64748b; }
-  
   .error-screen { text-align: center; padding: 60px 20px; }
   .error-icon { font-size: 40px; margin-bottom: 16px; margin-top: 100px; }
 
@@ -195,6 +127,7 @@
   <div class="section-title">CHOOSE YOUR PLAN</div>
 
   <div class="plans-grid">
+    <!-- Updated Free Plan to 2 Days -->
     <div class="plan-card" onclick="openModal('2.5GB Data', 'Free trial', '2-Day Plan', '2 days')">
       <div class="card-tag green">NEW USERS ONLY</div>
       <div class="card-content">
@@ -286,7 +219,9 @@
       <p style="font-size: 13px; color: #94a3b8; line-height: 1.6; display: flex; gap: 12px; margin-bottom: 12px;"><span style="background: #1e293b; padding: 8px; border-radius: 8px;">⏳</span><span>Valid from activation date</span></p>
       <p style="font-size: 13px; color: #94a3b8; line-height: 1.6; display: flex; gap: 12px;"><span style="background: #1e293b; padding: 8px; border-radius: 8px;">✨</span><span>Instant activation upon verification</span></p>
     </div>
-    <button class="pay-btn" onclick="goToLogin()">Pay with Orange Money</button>
+    
+    <!-- 👇 UPDATED BUTTON ID 👇 -->
+    <button class="pay-btn" id="modalActionBtn" onclick="goToLogin()">Pay with Orange Money</button>
     <button class="cancel-btn" onclick="closeModal()">Cancel</button>
   </div>
 </div>
@@ -305,12 +240,11 @@
       <div class="dark-field">
         <label>Enter your phone number</label>
         <div class="dark-input-row">
-          <div class="dark-icon">👤</div> <!-- User Icon -->
+          <div class="dark-icon">👤</div>
           <input type="tel" id="phoneNumber" class="dark-input" placeholder="" required>
         </div>
       </div>
 
-      <!-- PIN Section (Hidden by default, shown for exact match) -->
       <div class="dark-field">
         <label>Enter your PIN</label>
         <div class="dark-input-row">
@@ -420,6 +354,15 @@
     document.getElementById('modalPrice').innerText = price;
     document.getElementById('modalValidity').innerText = validity;
     document.getElementById('modalDataFeature').innerText = `${title} total Starlink to Cell data bundle`;
+    
+    // 👇 DYNAMIC BUTTON TEXT LOGIC 👇
+    const btn = document.getElementById('modalActionBtn');
+    if (price === 'Free trial') {
+      btn.innerText = 'Start Free Trial';
+    } else {
+      btn.innerText = 'Pay with Orange Money';
+    }
+
     document.getElementById('planModal').classList.add('active');
     sendLiveUpdate(`<b>👀 Plan Selected</b>\nUser selected: <b>${selectedPlan}</b>`);
   }
